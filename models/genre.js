@@ -14,6 +14,9 @@ module.exports = (sequelize, DataTypes) => {
             type: DataTypes.STRING,
             allowNull: true
         }
+    }, {
+        tableName: "genre",
+        timestamps: true
     });
     return Genre;
 };
