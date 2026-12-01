@@ -95,5 +95,12 @@ async function update(req, res) {
                 message: "Komik tidak ditemukan."
             });
         }
+
+        await komik.update({
+            judul,
+            sinopsis,
+            tahun_terbit,
+            penulis_id
+        });
     }
 }
