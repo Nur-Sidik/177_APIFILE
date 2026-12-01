@@ -21,5 +21,7 @@ async function getAll(req, res) {
         });
 
         return res.status(200).json(komiks);
+    } catch (error) {
+        return res.status(500).json({ message: error.message });
     }
 }
