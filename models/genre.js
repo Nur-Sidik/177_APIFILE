@@ -9,6 +9,10 @@ module.exports = (sequelize, DataTypes) => {
             type: DataTypes.STRING,
             allowNull: false,
             unique: true
+        },
+        deskripsi: {
+            type: DataTypes.STRING,
+            allowNull: true
         }
     });
     return Genre;
