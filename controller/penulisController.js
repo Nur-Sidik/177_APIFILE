@@ -37,5 +37,7 @@ async function register(req, res) {
                 email: penulis.email
             }
         });
+    } catch (error) {
+        return res.status(500).json({ message: error.message });
     }
 }
