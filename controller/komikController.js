@@ -28,12 +28,12 @@ async function getAll(req, res) {
 
 async function create(req, res) {
     try {
-        const { judul, sinopsis, tahun_terbit, penulis_id, genre_ids } = req.body;
+        const { title, description, author, tahun_terbit, penulis_id, genre_ids } = req.body;
         const gambar = req.file ? req.file.filename : null;
 
-        if (!judul || !sinopsis || !tahun_terbit || !penulis_id) {
+        if (!title || !description || !author || !tahun_terbit || !penulis_id) {
             return res.status(400).json({
-                message: "Judul, sinopsis, tahun_terbit, dan penulis_id wajib diisi."
+                message: "Title, description, author, tahun_terbit, dan penulis_id wajib diisi."
             });
         }
 
@@ -45,8 +45,9 @@ async function create(req, res) {
         }
 
         const komik = await Komik.create({
-            judul,
-            sinopsis,
+            title,
+            description,
+            author,
             tahun_terbit,
             gambar,
             penulis_id
@@ -87,7 +88,7 @@ async function create(req, res) {
 async function update(req, res) {
     try {
         const { id } = req.params;
-        const { judul, sinopsis, tahun_terbit, penulis_id, genre_ids } = req.body;
+        const { title, description, author, tahun_terbit, penulis_id, genre_ids } = req.body;
 
         const komik = await Komik.findByPk(id);
         if (!komik) {
@@ -97,8 +98,9 @@ async function update(req, res) {
         }
 
         await komik.update({
-            judul,
-            sinopsis,
+            title,
+            description,
+            author,
             tahun_terbit,
             penulis_id
         });
