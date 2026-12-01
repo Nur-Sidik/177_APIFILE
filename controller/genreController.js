@@ -33,5 +33,7 @@ async function create(req, res) {
             message: "Genre berhasil ditambahkan.",
             data: genre
         });
+    } catch (error) {
+        return res.status(500).json({ message: error.message });
     }
 }
