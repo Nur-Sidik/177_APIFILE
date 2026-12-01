@@ -79,5 +79,7 @@ async function create(req, res) {
             message: "Komik berhasil ditambahkan.",
             data: result
         });
+    } catch (error) {
+        return res.status(500).json({ message: error.message });
     }
 }
