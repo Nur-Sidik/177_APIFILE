@@ -36,5 +36,12 @@ async function create(req, res) {
                 message: "Judul, sinopsis, tahun_terbit, dan penulis_id wajib diisi."
             });
         }
+
+        const penulis = await Penulis.findByPk(penulis_id);
+        if (!penulis) {
+            return res.status(404).json({
+                message: "Penulis tidak ditemukan."
+            });
+        }
     }
 }
