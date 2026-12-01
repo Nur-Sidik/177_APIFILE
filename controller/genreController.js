@@ -9,3 +9,7 @@ async function getAll(req, res) {
         return res.status(500).json({ message: error.message });
     }
 }
+
+async function create(req, res) {
+    try {
+}
