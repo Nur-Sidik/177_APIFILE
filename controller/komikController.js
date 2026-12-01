@@ -110,5 +110,20 @@ async function update(req, res) {
             });
             await komik.setGenre(genres);
         }
+
+        const result = await Komik.findByPk(id, {
+            include: [
+                {
+                    model: Penulis,
+                    as: "penulis",
+                    attributes: ["id", "nama", "email"]
+                },
+                {
+                    model: Genre,
+                    as: "genre",
+                    through: { attributes: [] }
+                }
+            ]
+        });
     }
 }
