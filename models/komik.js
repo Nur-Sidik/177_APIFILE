@@ -41,7 +41,7 @@ module.exports=(sequelize, DataTypes) => {
             through: "Komik_Genre",
             foreignKey: "komik_id",
             otherKey: "genre_id",
-            as: "genres"
+            as: "genre"
         });
     };
     return Komik;
