@@ -13,5 +13,12 @@ async function register(req, res) {
                 message: "Nama, email, dan password wajib diisi."
             });
         }
+
+        const existingPenulis = await Penulis.findOne({ where: { email } });
+        if (existingPenulis) {
+            return res.status(409).json({
+                message: "Email sudah terdaftar."
+            });
+        }
     }
 }
