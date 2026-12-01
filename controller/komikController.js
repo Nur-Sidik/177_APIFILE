@@ -74,5 +74,10 @@ async function create(req, res) {
                 }
             ]
         });
+
+        return res.status(201).json({
+            message: "Komik berhasil ditambahkan.",
+            data: result
+        });
     }
 }
