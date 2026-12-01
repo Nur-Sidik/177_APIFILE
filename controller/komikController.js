@@ -43,5 +43,13 @@ async function create(req, res) {
                 message: "Penulis tidak ditemukan."
             });
         }
+
+        const komik = await Komik.create({
+            judul,
+            sinopsis,
+            tahun_terbit,
+            gambar,
+            penulis_id
+        });
     }
 }
