@@ -25,3 +25,16 @@ async function getAll(req, res) {
         return res.status(500).json({ message: error.message });
     }
 }
+
+async function create(req, res) {
+    try {
+        const { judul, sinopsis, tahun_terbit, penulis_id, genre_ids } = req.body;
+        const gambar = req.file ? req.file.filename : null;
+
+        if (!judul || !sinopsis || !tahun_terbit || !penulis_id) {
+            return res.status(400).json({
+                message: "Judul, sinopsis, tahun_terbit, dan penulis_id wajib diisi."
+            });
+        }
+    }
+}
